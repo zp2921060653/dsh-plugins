@@ -1,0 +1,19 @@
+# dsh-api-balance bundle patch
+# Inserts the Host row that queries the signed-in account balance and serves it
+# to the page under /dsh-api-balance/api, plus the Client half that renders the
+# balance as one ambient line in the composer dock and as a Settings page.
+#
+# Tunables (override this row's config in the profile's cordis.patch.yml):
+#   - id: api-balance
+#     name: dsh-api-balance
+#     config:
+#       refreshMs: 60000      # 15s..10min, client poll + Host cache window
+#       lowThreshold: 10      # amount turns warning-colored below this
+#       showBonus: true       # read the bonus/granted wallet
+- insert:
+    - id: api-balance
+      name: dsh-api-balance
+      config:
+        refreshMs: 60000
+        lowThreshold: 10
+        showBonus: true

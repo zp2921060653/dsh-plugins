@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "API balance",
+    "description": "Follows the model selected in the current session and shows that provider's API balance (recharge plus bonus) under the composer, switching automatically when you change providers; Settings → API balance lists every provider at once. DeepSeek platform routes (account or API key) report real balances, while providers without a public balance API (such as Volcano Ark) say so explicitly. Amounts are read on the Host, so the page never receives an API key or the account credential."
+  }
+}
