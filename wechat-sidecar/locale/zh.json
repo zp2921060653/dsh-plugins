@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "微信本地读取",
+    "description": "只读读取当前电脑上所有本地微信账号的会话、消息和朋友圈，并提供消息搜索与刷新，支持展开“群聊的聊天记录”等转发聊天记录，并可解密查看普通图片消息和转发记录里的图片。读取前先跨账号给出少量候选会话，由你在对话中手动选定，再只读该会话，避免一次把全部会话和消息塞进上下文。工具：wechat_status、wechat_sessions、wechat_messages、wechat_record、wechat_image、wechat_search、wechat_refresh；启用 includeSns 后还有 wechat_sns。另有 wechat-selected-chat 技能规定“先选会话、再读消息”的流程。要求 Windows 微信 4.x 已登录，并有一个安装了 cryptography 的 Python（Python 3.14 以下另需 zstandard，或用 pycryptodome 代替 cryptography；建议同时安装 pycryptodome 以加快图片密钥扫描）。读取结果会作为工具结果进入当前 DSH 会话并发送给当前模型；解密后的明文临时副本在解析完成后立即删除，解密图片保存在本地图片目录。停用插件会注销这些工具和技能并停止后台读取进程。Python 自动探测失败时在插件配置中设置 pythonPath；微信数据目录不在默认位置时设置 dbDir；想复用原项目源码而不是内置副本时设置 sidecarDir。"
+  }
+}

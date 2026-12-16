@@ -1,0 +1,14 @@
+# CarLens 微信本地只读 sidecar（可选高级功能）依赖
+# 安装：.venv\Scripts\python.exe -m pip install -r client\wechat_sidecar\requirements.txt
+#
+# cryptography        AES-256-CBC 解密（首选后端；成熟、跨平台轮子）
+cryptography>=42.0
+# pycryptodome        可选回退后端（仅当 cryptography 不可用时使用；二选一即可）
+#                     同时安装可加快微信图片 AES 密钥的内存扫描
+pycryptodome>=3.20
+# zstandard           WCDB_CT_message_content=4 的 zstd 解压；
+#                     Python 3.14+ 也可用标准库 compression.zstd 代替，但建议安装
+zstandard>=0.22
+# imageio-ffmpeg      解码微信 wxgf/HEVC 图片（只取首帧转成 JPEG）；
+#                     没有它时也可以把 ffmpeg 加入 PATH
+imageio-ffmpeg>=0.5

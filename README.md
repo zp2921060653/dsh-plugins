@@ -14,6 +14,7 @@
 | dsh-micropather | 0.1.2 | MicroPather（C++ A*）网格寻路：给出一张网格与起终点，返回路径点与代价 | [micropather-bridge/](micropather-bridge/) | 已验证 |
 | dsh-dumper7 | 0.1.0 | 把 Dumper-7 注入 UE 游戏进程并检视生成的 SDK | [dumper7-bridge/](dumper7-bridge/) | 已验证 |
 | dsh-browser | 0.1.0 | 用 CDP 驱动真实 Chromium：导航/点击/读渲染后的正文/直接读网络响应体（XHR JSON） | [browser-bridge/](browser-bridge/) | ⚠️ **未验证** |
+| dsh-wechat | 0.1.0 | 跨账号只读读取本机微信会话/消息，支持选择会话、展开“群聊的聊天记录”、解密图片（JPEG/PNG/WebP/GIF 及 wxgf/HEVC 首帧）、搜索和刷新 | [wechat-sidecar/](wechat-sidecar/) | 已验证（Windows / DSH 0.3.0-rc.2） |
 | dsh-vpn | 0.2.0 | DSH 自带 VPN/代理能力：粘贴 Clash 订阅地址，插件内置 mihomo 内核独立出网（不再依赖本机 Clash/系统代理）；设置页可手动开/关 **Windows 系统代理**，让浏览器等本机软件也走插件，关闭/停用/退出自动精确还原 | [dsh-vpn/](dsh-vpn/) | 已验证 |
 | dsh-mcp-jetbrains | 0.10.0 | 把 JetBrains IDE 内置的 MCP Server 接成 DSH 工具（IDEA / CLion / PyCharm）：诊断、构建、搜索/重构、run configuration、调试、终端、数据库、Git。内置副本，见 [mcp-jetbrains/NOTICE.md](mcp-jetbrains/NOTICE.md) | [mcp-jetbrains/](mcp-jetbrains/) | 本机 IDEA 2026.2.3 验证 |
 | dsh-api-balance | 0.3.0 | 跟随当前会话所选模型的供应商，在输入框下方显示该项 API 余额（充值 + 赠金）；DeepSeek 平台（账号 / API Key）查真实余额，火山方舟等无余额接口的显示不支持；设置页一次列出全部供应商 | [api-balance/](api-balance/) | 已验证（数据链路） |
@@ -56,6 +57,9 @@
     # 安装 VPN 插件（内置 mihomo 内核 + 系统代理开关）
     & "$env:APPDATA\DSH Desktop\host-commands\desktop\bin\dsh.cmd" plugin --profile desktop add .\dsh-plugins\dsh-vpn
 
+    # 安装微信本地读取插件（需 Python + cryptography；wxgf 图片需 imageio-ffmpeg 或 ffmpeg）
+    & "$env:APPDATA\DSH Desktop\host-commands\desktop\bin\dsh.cmd" plugin --profile desktop add .\dsh-plugins\wechat-sidecar
+
 其余插件同理，把 `add` 后面的目录换成对应的 `*-bridge` 目录即可。然后重启 DSH，插件在启动时加载。
 
 > **DSH 0.2.1-rc.3 的本地插件解析注意**：以目录方式安装的插件，从 `index.js` 里 `import` DSH 自带包
@@ -75,6 +79,7 @@
 - [micropather-bridge/README.md](micropather-bridge/README.md) — 工具：`micropather_solve` / `micropather_info`
 - [dumper7-bridge/README.md](dumper7-bridge/README.md) — 工具：`dumper7_status` / `dumper7_dump` / `dumper7_sdk` / `dumper7_class`
 - [browser-bridge/README.md](browser-bridge/README.md) — 工具：`browser` / `browser_read`（⚠️ 未验证）
+- [wechat-sidecar/README.md](wechat-sidecar/README.md) — 工具：`wechat_status` / `wechat_sessions` / `wechat_messages` / `wechat_record` / `wechat_image` / `wechat_search` / `wechat_refresh`（可选 `wechat_sns`）；跨账号只读读取本机微信、展开转发聊天记录并解密图片，需 Python + cryptography
 - [dsh-vpn/README.md](dsh-vpn/README.md) — 工具：`vpn`（status / enable / disable / subscription / update / nodes / select / test / mode / system-proxy）；设置页「VPN」：订阅、节点、测速、rule/global、系统代理开关；内置 `mihomo.exe`（GPL-3.0，见目录内 LICENSE-NOTICE）
 - [api-balance/README.md](api-balance/README.md) — 无工具；输入框下方一行余额（跟随模型选择器切供应商）；设置→API 余额列出全部供应商 + 刷新/充值
 - [wukong-trainer-skill/README.md](wukong-trainer-skill/README.md) — 技能（skill），不是 bundle：放进 DSH 的 skills 目录即可被模型按需加载
