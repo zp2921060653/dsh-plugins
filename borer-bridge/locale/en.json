@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Borer binary analysis",
+    "description": "Connects borer 0.3.4's own MCP server to DSH under the borer namespace: 42 tools and 40 resources for binary triage, decompilation, xrefs, emulation and deeper analysis. Tools load on demand: call mcp__borer__load_tools with names such as load_binary, functions, decompile or query, then use them; borer_status shows the connection, and read_mcp_resource with server borer (or the other MCP resource tools) reads borer:// resources. MCP prompts are not exposed by DSH. All chats and agents in this DSH process share one borer session and one loaded binary; any load_binary replaces the current target, so save annotations first. set_comment, set_name and set_type are dry-run until dry_run=false and never modify the binary. save_project writes under the plugin's data/output directory; load_project reads relative to the plugin's data directory (for example output/name.json) or an absolute path. Disabling the plugin stops borer and removes its tools. Bundles the unmodified borer 0.3.4 executable under AGPL-3.0-only.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="borer-steel" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7eb3cf"/>
+      <stop offset="1" stop-color="#2f6b8a"/>
+    </linearGradient>
+    <mask id="borer-flutes" maskUnits="userSpaceOnUse" x="10" y="3" width="16" height="30">
+      <rect x="10" y="3" width="16" height="30" fill="black"/>
+      <rect x="14.5" y="4" width="7" height="10" rx="2.2" fill="white"/>
+      <path d="M13.6 11.2h8.8l1.2 6.6-3.2 8.8L18 32l-2.4-5.4-3.2-8.8 1.2-6.6Z" fill="white"/>
+      <path d="M12.2 16.9c3.2-1.6 5.3 1.5 7.3.1 1.5-1 2.6-1.5 4.5-1.3" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M12.5 22c3.2-1.5 5.3 1.3 7.2.1 1.4-.9 2.3-1.3 3.9-1.1" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M14.4 26.5c2-.9 3.3.8 5.2-.2" stroke="black" stroke-width="1.5" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g mask="url(#borer-flutes)">
+    <rect x="14.5" y="4" width="7" height="10" rx="2.2" fill="url(#borer-steel)"/>
+    <path d="M13.6 11.2h8.8l1.2 6.6-3.2 8.8L18 32l-2.4-5.4-3.2-8.8 1.2-6.6Z" fill="url(#borer-steel)"/>
+  </g>
+  <path d="M16.7 28.7 18 32l1.3-3.3-1.3.8-1.3-.8Z" fill="#dfa33c"/>
+  <path d="M27.8 7.9l.65 2.3 2.3.65-2.3.65-.65 2.3-.65-2.3-2.3-.65 2.3-.65.65-2.3Z" fill="#dfa33c"/>
+  <circle cx="8.6" cy="24.4" r="1.25" fill="#dfa33c"/>
+</svg>

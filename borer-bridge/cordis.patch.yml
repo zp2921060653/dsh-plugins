@@ -1,0 +1,19 @@
+# dsh-borer bundle patch
+#
+# Inserts the borer-bridge Host plugin. It connects borer's own MCP server
+# (v0.3.4, bundled in bin/borer.exe) to the DSH MCP manager under the "borer"
+# namespace. Tools appear as mcp__borer__<tool> and its resources are served
+# by DSH's shared list_mcp_resources / read_mcp_resource tools.
+#
+# Override this row in the profile's cordis.patch.yml to change defaults:
+#   - id: borer-bridge
+#     name: dsh-borer
+#     config:
+#       borerPath: ''              # default: bundled bin/borer.exe
+#       dataDir: ''                # default: <plugin>/data
+#       toolLoading: on-demand     # on-demand (default) or eager
+#       toolCallTimeoutMs: 120000
+#       startupTimeoutMs: 30000
+- insert:
+    - id: borer-bridge
+      name: dsh-borer

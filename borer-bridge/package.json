@@ -1,0 +1,41 @@
+{
+  "name": "dsh-borer",
+  "version": "0.1.0",
+  "description": "Borer binary analysis: borer's own MCP server as a DSH toolset for fast triage, decompilation and deeper binary analysis.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "bin",
+    "vendor"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "borer",
+    "reverse-engineering",
+    "mcp",
+    "binary-analysis"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

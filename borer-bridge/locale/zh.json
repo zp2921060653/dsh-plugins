@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Borer 二进制分析",
+    "description": "把 borer 0.3.4 自带的 MCP 服务器接入 DSH，命名空间为 borer：42 个工具与 40 个资源，覆盖二进制概览、反编译、交叉引用、模拟执行和深度分析。工具按需加载：先用 mcp__borer__load_tools 加载 load_binary、functions、decompile、query 等名称，再调用；borer_status 查看连接状态与使用提示，list_mcp_resources / list_mcp_resource_templates / read_mcp_resource（server 填 borer）读取 borer:// 资源。DSH 不暴露 MCP prompts。本 DSH 进程内所有对话和 Agent 共用同一个 borer MCP 会话和同一份已加载程序，任一对话的 load_binary 都会替换当前目标，切换前先保存注释。set_comment / set_name / set_type 默认试运行，dry_run=false 才生效且从不写回二进制。save_project 写到插件的 data/output；load_project 的相对路径以插件 data 目录为基准（例如 output/name.json），也可传绝对路径。禁用插件会停止 borer 并移除工具。内置未修改的 borer 0.3.4 可执行文件，许可为 AGPL-3.0-only。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
