@@ -1,0 +1,26 @@
+# dsh-artex bundle patch
+#
+# Inserts the artex-bridge Host plugin. It connects ARTEX's official MCP stdio
+# server (bundled in bin/artex-mcp-server.exe) to the DSH MCP manager under
+# the "artex" namespace. The official server talks to a running ARTEX server
+# over its authenticated HTTP API.
+#
+# Defaults: ARTEX_URL env or http://127.0.0.1:8787; token from ARTEX_TOKEN env,
+# a tokenFile, or token; toolLoading eager (10 tools); timeouts 60s / 30s.
+#
+# Override this row in the profile's cordis.patch.yml to change a setting:
+#   - id: artex-bridge
+#     name: dsh-artex
+#     config:
+#       artexUrl: http://127.0.0.1:8787
+#       tokenEnv: ARTEX_TOKEN
+#       tokenFile: ''              # raw token file or JSON with "token"
+#       token: ''                  # avoid; prefer tokenEnv/tokenFile
+#       toolLoading: eager         # eager (default) or on-demand
+#       toolCallTimeoutMs: 60000
+#       startupTimeoutMs: 30000
+#       mcpServerPath: ''          # default: bundled bin/artex-mcp-server.exe
+#       dataDir: ''                # default: <plugin>/data
+- insert:
+    - id: artex-bridge
+      name: dsh-artex

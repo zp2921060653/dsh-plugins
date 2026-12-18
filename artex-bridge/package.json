@@ -1,0 +1,41 @@
+{
+  "name": "dsh-artex",
+  "version": "0.1.0",
+  "description": "ARTEX pentest task console: ARTEX's official MCP server as DSH tools for tasks, findings, coverage, reports and finding retests.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "bin",
+    "vendor"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "artex",
+    "mcp",
+    "pentest",
+    "security-testing"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

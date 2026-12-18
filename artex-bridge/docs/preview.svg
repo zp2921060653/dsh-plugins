@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <defs>
+    <linearGradient id="pv-bg" x1="34" y1="24" x2="606" y2="276" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbfaff"/>
+      <stop offset="1" stop-color="#ebe7fb"/>
+    </linearGradient>
+    <linearGradient id="pv-ring" x1="62" y1="91" x2="171" y2="208" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#4b3bd4"/>
+    </linearGradient>
+    <linearGradient id="pv-board" x1="232" y1="74" x2="400" y2="226" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#302463"/>
+      <stop offset="1" stop-color="#211848"/>
+    </linearGradient>
+    <linearGradient id="pv-report" x1="456" y1="64" x2="584" y2="236" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2effc"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="16" y="16" width="608" height="268" rx="24" fill="url(#pv-bg)"/>
+  <rect x="16.5" y="16.5" width="607" height="267" rx="23.5" stroke="#d5cdef" stroke-opacity=".85"/>
+
+  <!-- Radar target -->
+  <circle cx="118" cy="150" r="62" fill="#ffffff" fill-opacity=".82" stroke="#dcd5f4" stroke-width="2"/>
+  <path d="M82 112a48 48 0 0 1 72-2" stroke="#8b5cf6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M160 150a42 42 0 1 1-11-28" stroke="#c8bef0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M118 150 156 112A42 42 0 0 0 118 108Z" fill="#8b5cf6" fill-opacity=".18"/>
+  <path d="M118 98v12M118 190v12M66 150h12M158 150h12" stroke="#6554d7" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="118" cy="150" r="9" fill="#f2a637"/>
+  <circle cx="118" cy="150" r="17" stroke="#f2a637" stroke-opacity=".35" stroke-width="2.5"/>
+  <path d="m143 98 5 5 9-11" stroke="#20a48d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="102" r="3.5" fill="#f2a637"/>
+  <circle cx="66" cy="194" r="2.5" fill="#8b5cf6"/>
+
+  <!-- Flow: target to task board -->
+  <path d="M190 150h32" stroke="#7e70b6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+  <path d="m217 139 12 11-12 11" stroke="#7e70b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Task board -->
+  <rect x="232" y="74" width="168" height="152" rx="18" fill="url(#pv-board)"/>
+  <rect x="248" y="89" width="44" height="8" rx="4" fill="#d5cdf7"/>
+  <circle cx="372" cy="93" r="4" fill="#f2a637"/>
+  <circle cx="360" cy="93" r="4" fill="#7f72bc"/>
+  <rect x="248" y="110" width="42" height="98" rx="9" fill="#41347b"/>
+  <rect x="296" y="110" width="42" height="98" rx="9" fill="#382d6c"/>
+  <rect x="344" y="110" width="42" height="98" rx="9" fill="#41347b"/>
+  <rect x="255" y="119" width="28" height="7" rx="3.5" fill="#a99beb"/>
+  <rect x="255" y="138" width="28" height="24" rx="6" fill="#6e5db8"/>
+  <rect x="261" y="145" width="16" height="4" rx="2" fill="#ddd6fb"/>
+  <rect x="261" y="152" width="10" height="3" rx="1.5" fill="#b7a9f3"/>
+  <rect x="255" y="170" width="28" height="21" rx="6" fill="#504095"/>
+  <rect x="261" y="177" width="16" height="4" rx="2" fill="#b7a9f3"/>
+  <rect x="303" y="119" width="28" height="7" rx="3.5" fill="#7f72bc"/>
+  <rect x="303" y="139" width="28" height="24" rx="6" fill="#f2a637"/>
+  <rect x="309" y="146" width="16" height="4" rx="2" fill="#3a2d68"/>
+  <rect x="309" y="153" width="10" height="3" rx="1.5" fill="#725b27"/>
+  <rect x="303" y="171" width="28" height="24" rx="6" fill="#5b4b9f"/>
+  <rect x="309" y="178" width="16" height="4" rx="2" fill="#ddd6fb"/>
+  <rect x="351" y="119" width="28" height="7" rx="3.5" fill="#a99beb"/>
+  <rect x="351" y="138" width="28" height="21" rx="6" fill="#5a4b9a"/>
+  <rect x="357" y="145" width="16" height="4" rx="2" fill="#b7a9f3"/>
+  <rect x="351" y="168" width="28" height="24" rx="6" fill="#46387e" stroke="#7c6bc4" stroke-dasharray="3 4" stroke-width="1.5"/>
+  <circle cx="365" cy="180" r="4" fill="#8b5cf6"/>
+  <circle cx="402" cy="116" r="4" fill="#20a48d"/>
+
+  <!-- Flow: task board to report -->
+  <path d="M412 150h30" stroke="#7e70b6" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11"/>
+  <path d="m437 139 12 11-12 11" stroke="#7e70b6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Verified report -->
+  <rect x="456" y="64" width="128" height="172" rx="18" fill="url(#pv-report)" stroke="#cfc6ea" stroke-width="2"/>
+  <rect x="474" y="84" width="56" height="10" rx="5" fill="#3a2d70"/>
+  <rect x="474" y="101" width="86" height="4" rx="2" fill="#b7addd"/>
+  <rect x="474" y="121" width="18" height="7" rx="3.5" fill="#8b5cf6"/>
+  <rect x="498" y="121" width="58" height="7" rx="3.5" fill="#d3cbea"/>
+  <rect x="474" y="140" width="18" height="7" rx="3.5" fill="#f2a637"/>
+  <rect x="498" y="140" width="46" height="7" rx="3.5" fill="#d3cbea"/>
+  <rect x="474" y="159" width="18" height="7" rx="3.5" fill="#20a48d"/>
+  <rect x="498" y="159" width="54" height="7" rx="3.5" fill="#d3cbea"/>
+  <rect x="474" y="185" width="48" height="26" rx="8" fill="#e9e3fb"/>
+  <rect x="482" y="193" width="14" height="4" rx="2" fill="#8b5cf6"/>
+  <rect x="500" y="193" width="14" height="4" rx="2" fill="#b7addd"/>
+  <circle cx="552" cy="198" r="18" fill="#20a48d"/>
+  <path d="m543 198 6 6 12-13" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m572 82 .9 3 3 .9-3 .9-.9 3-.9-3-3-.9 3-.9.9-3Z" fill="#f2a637"/>
+  <circle cx="440" cy="211" r="3" fill="#b7addd"/>
+</svg>

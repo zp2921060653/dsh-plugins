@@ -16,6 +16,7 @@
 | dsh-browser | 0.1.0 | 用 CDP 驱动真实 Chromium：导航/点击/读渲染后的正文/直接读网络响应体（XHR JSON） | [browser-bridge/](browser-bridge/) | ⚠️ **未验证** |
 | dsh-wechat | 0.1.0 | 跨账号只读读取本机微信会话/消息，支持选择会话、展开“群聊的聊天记录”、解密图片（JPEG/PNG/WebP/GIF 及 wxgf/HEVC 首帧）、搜索和刷新 | [wechat-sidecar/](wechat-sidecar/) | 已验证（Windows / DSH 0.3.0-rc.2） |
 | dsh-borer | 0.1.0 | 将 borer 0.3.4 自带 MCP 服务器接入 DSH：42 个工具 + 40 个资源，按需加载，覆盖二进制 triage、伪 C 反编译、交叉引用、模拟执行与 `borer://` 深度分析；内置 borer.exe | [borer-bridge/](borer-bridge/) | 已验证（工具链路，DSH 0.3.0-rc.3；界面渲染未验证） |
+| dsh-artex | 0.1.0 | 将 ARTEX 官方 MCP 服务器接入 DSH：10 个任务/漏洞/覆盖率/出站/报告等工具 + `artex_status`，令牌配置与安全检查；需已运行的 ARTEX 服务（默认 127.0.0.1:8787）；内置从源码编译的 `artex-mcp-server.exe` | [artex-bridge/](artex-bridge/) | 已验证（只读工具实机；写工具 mock；DSH 0.3.0-rc.4；界面渲染未验证） |
 | dsh-vpn | 0.2.0 | DSH 自带 VPN/代理能力：粘贴 Clash 订阅地址，插件内置 mihomo 内核独立出网（不再依赖本机 Clash/系统代理）；设置页可手动开/关 **Windows 系统代理**，让浏览器等本机软件也走插件，关闭/停用/退出自动精确还原 | [dsh-vpn/](dsh-vpn/) | 已验证 |
 | dsh-mcp-jetbrains | 0.10.0 | 把 JetBrains IDE 内置的 MCP Server 接成 DSH 工具（IDEA / CLion / PyCharm）：诊断、构建、搜索/重构、run configuration、调试、终端、数据库、Git。内置副本，见 [mcp-jetbrains/NOTICE.md](mcp-jetbrains/NOTICE.md) | [mcp-jetbrains/](mcp-jetbrains/) | 本机 IDEA 2026.2.3 验证 |
 | dsh-api-balance | 0.3.0 | 跟随当前会话所选模型的供应商，在输入框下方显示该项 API 余额（充值 + 赠金）；DeepSeek 平台（账号 / API Key）查真实余额，火山方舟等无余额接口的显示不支持；设置页一次列出全部供应商 | [api-balance/](api-balance/) | 已验证（数据链路） |
@@ -64,6 +65,9 @@
     # 安装 Borer 二进制分析插件（内置 borer 0.3.4，x86_64 Windows）
     & "$env:APPDATA\DSH Desktop\host-commands\desktop\bin\dsh.cmd" plugin --profile desktop add .\dsh-plugins\borer-bridge
 
+    # 安装 ARTEX 渗透测试控制台插件（需先启动 ARTEX 服务并配置操作员令牌）
+    & "$env:APPDATA\DSH Desktop\host-commands\desktop\bin\dsh.cmd" plugin --profile desktop add .\dsh-plugins\artex-bridge
+
 其余插件同理，把 `add` 后面的目录换成对应的 `*-bridge` 目录即可。然后重启 DSH，插件在启动时加载。
 
 > **DSH 0.2.1-rc.3 的本地插件解析注意**：以目录方式安装的插件，从 `index.js` 里 `import` DSH 自带包
@@ -85,6 +89,7 @@
 - [browser-bridge/README.md](browser-bridge/README.md) — 工具：`browser` / `browser_read`（⚠️ 未验证）
 - [wechat-sidecar/README.md](wechat-sidecar/README.md) — 工具：`wechat_status` / `wechat_sessions` / `wechat_messages` / `wechat_record` / `wechat_image` / `wechat_search` / `wechat_refresh`（可选 `wechat_sns`）；跨账号只读读取本机微信、展开转发聊天记录并解密图片，需 Python + cryptography
 - [borer-bridge/README.md](borer-bridge/README.md) — 将 borer 0.3.4 的 MCP 服务器接入 DSH（42 个工具、40 个资源，按需加载）；`borer_status` + `mcp__borer__load_tools` / `mcp__borer__load_binary` / `mcp__borer__decompile` / `mcp__borer__query` 等；内置 `bin/borer.exe`（未修改，AGPL-3.0-only，许可见 `vendor/borer/`）
+- [artex-bridge/README.md](artex-bridge/README.md) — 将 ARTEX 官方 MCP stdio 服务器接入 DSH（命名空间 `artex`，10 个工具，默认 eager）；`artex_status` 诊断连接/服务/令牌（不打印令牌），令牌从 `tokenEnv` / `tokenFile` / `token` 读取；`mcp__artex__artex_create_task` / `mcp__artex__artex_start_finding_retest` 为写操作；内置 `artex-mcp-server.exe`（从 `D:\cx\ARTEX` 源码编译，AGPL-3.0，见 `vendor/artex/`）
 - [dsh-vpn/README.md](dsh-vpn/README.md) — 工具：`vpn`（status / enable / disable / subscription / update / nodes / select / test / mode / system-proxy）；设置页「VPN」：订阅、节点、测速、rule/global、系统代理开关；内置 `mihomo.exe`（GPL-3.0，见目录内 LICENSE-NOTICE）
 - [api-balance/README.md](api-balance/README.md) — 无工具；输入框下方一行余额（跟随模型选择器切供应商）；设置→API 余额列出全部供应商 + 刷新/充值
 - [wukong-trainer-skill/README.md](wukong-trainer-skill/README.md) — 技能（skill），不是 bundle：放进 DSH 的 skills 目录即可被模型按需加载

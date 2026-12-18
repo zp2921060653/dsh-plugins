@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ARTEX 渗透测试控制台",
+    "description": "把 ARTEX 官方 MCP 服务器接入 DSH，命名空间为 artex：10 个工具（健康、任务、漏洞、覆盖率与前沿、出站策略、报告、创建任务、启动漏洞复测），另有 artex_status。请先调用 artex_status：它显示 MCP、ARTEX 服务与令牌状态以及下一步。需要已运行的 ARTEX 服务（默认 http://127.0.0.1:8787）和操作员令牌，可通过 tokenEnv（默认 ARTEX_TOKEN）、tokenFile（原始令牌文本或含 token 字段的 JSON）或 token 配置；被 gitignore 的 local-config.json 可覆盖默认值。工具默认 eager 直接注册；设 toolLoading: on-demand 可显式加载。artex_create_task 与 artex_start_finding_retest 会改变 ARTEX 状态。MCP 不能批准目标门控或命令拦截请求，这些审批仍在 ARTEX Web UI 中进行。仅可测试你有明确授权的系统。非回环 ARTEX 地址必须使用 https。禁用插件会移除工具并停止内置 MCP 进程，但不会停止 ARTEX。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

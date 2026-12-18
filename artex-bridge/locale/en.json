@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ARTEX pentest console",
+    "description": "Connects ARTEX's official MCP server to DSH under the artex namespace: 10 tools for health, tasks, findings, coverage and frontier, task egress, reports, creating a task, and starting a finding retest, plus artex_status. Start with artex_status: it shows MCP, ARTEX-server and token state and the next step. Needs a running ARTEX server (default http://127.0.0.1:8787) and an operator token via tokenEnv (default ARTEX_TOKEN), tokenFile (raw token or JSON with a token field), or token; a gitignored local-config.json can override defaults. Tools load eagerly by default; set toolLoading: on-demand to load them explicitly. artex_create_task and artex_start_finding_retest change ARTEX state. MCP cannot approve target-gate or command-intercept requests; approvals stay in ARTEX's Web UI. Use only against systems you are explicitly authorized to test. Non-loopback ARTEX URLs must use https. Disabling the plugin removes its tools and stops its MCP process; it does not stop ARTEX.",
+    "detail": "docs/DETAIL.md"
+  }
+}
